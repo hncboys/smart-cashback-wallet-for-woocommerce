@@ -1,0 +1,594 @@
+@font-face {
+  font-family: "WCSCW Vazirmatn";
+  src: url("../fonts/Vazirmatn-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "WCSCW Vazirmatn";
+  src: url("../fonts/Vazirmatn-Medium.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "WCSCW Vazirmatn";
+  src: url("../fonts/Vazirmatn-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+.wcscw-print-document,
+.wcscw-print-document * {
+  box-sizing: border-box;
+}
+.wcscw-print-document {
+  margin: 0;
+  background: #eef0f4;
+  color: #141827;
+  font-family: "WCSCW Vazirmatn", Tahoma, Arial, sans-serif;
+}
+.wcscw-print-sheet {
+  position: relative;
+  width: var(--wcscw-sheet-width);
+  height: var(--wcscw-sheet-height);
+  margin: 16px auto 120px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 16px 46px rgba(15, 23, 42, 0.14);
+}
+.wcscw-print-page {
+  position: absolute;
+  top: var(--wcscw-offset-y);
+  left: 50%;
+  width: var(--wcscw-card-width);
+  height: var(--wcscw-card-height);
+  overflow: hidden;
+  transform: translateX(calc(-50% + var(--wcscw-offset-x)));
+  color: var(--wcscw-print-text, #151827);
+  background: #fff;
+  direction: rtl;
+  isolation: isolate;
+}
+.wcscw-card-artwork {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+}
+.wcscw-print-page p,
+.wcscw-print-page h1,
+.wcscw-print-page dl,
+.wcscw-print-page dd,
+.wcscw-print-page dt {
+  margin: 0;
+}
+.wcscw-print-page .amount,
+.wcscw-print-page .woocommerce-Price-amount {
+  color: inherit;
+  font: inherit;
+}
+.wcscw-print-page .woocommerce-Price-currencySymbol {
+  margin-inline-start: 0.7mm;
+  font-size: 0.62em;
+}
+.wcscw-card-brand,
+.wcscw-card-title,
+.wcscw-card-personal-message,
+.wcscw-card-amount,
+.wcscw-card-coupon,
+.wcscw-card-facts,
+.wcscw-card-qr,
+.wcscw-card-guide,
+.wcscw-card-site,
+.wcscw-card-terms {
+  position: absolute;
+  z-index: 1;
+}
+.wcscw-card-brand {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.wcscw-card-brand__logo {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.wcscw-card-brand__placeholder {
+  color: #7c3aed;
+  font-weight: 700;
+}
+.wcscw-card-brand small {
+  color: #777d8e;
+  white-space: nowrap;
+}
+.wcscw-card-title {
+  overflow: hidden;
+  color: #151827;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+.wcscw-card-personal-message {
+  overflow: hidden;
+  color: #777d8e;
+  line-height: 1.35;
+  text-align: center;
+}
+.wcscw-card-personal-message p {
+  margin: 0;
+}
+.wcscw-card-amount {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+}
+.wcscw-card-amount strong {
+  color: var(--wcscw-print-primary, #6d28d9);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+.wcscw-card-amount small {
+  color: #202536;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.wcscw-card-coupon {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+}
+.wcscw-card-coupon b {
+  overflow: hidden;
+  max-width: 88%;
+  color: var(--wcscw-print-primary, #6d28d9);
+  font-family: "WCSCW Vazirmatn", Tahoma, sans-serif;
+  font-weight: 700;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wcscw-card-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  direction: rtl;
+  text-align: center;
+}
+.wcscw-card-fact {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+}
+.wcscw-card-fact dt {
+  color: #777d8e;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.wcscw-card-fact dd {
+  color: #171b2a;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.wcscw-card-qr {
+  display: grid;
+  place-items: center;
+}
+.wcscw-card-qr canvas,
+.wcscw-card-qr__placeholder {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  background: #fff;
+}
+.wcscw-card-guide,
+.wcscw-card-terms {
+  overflow: hidden;
+  color: #202536;
+  line-height: 1.5;
+  text-align: center;
+  white-space: nowrap;
+}
+.wcscw-card-guide p,
+.wcscw-card-terms p {
+  margin: 0;
+}
+.wcscw-card-site {
+  color: var(--wcscw-print-primary, #6d28d9);
+  text-align: center;
+  white-space: nowrap;
+}
+.wcscw-card-terms {
+  color: #858b9d;
+}
+
+/* A6 portrait composition — 105 × 148 mm. */
+.wcscw-print-page--a6 .wcscw-card-brand {
+  top: 8mm;
+  left: 35mm;
+  width: 35mm;
+  height: 19mm;
+}
+.wcscw-print-page--a6 .wcscw-card-brand__logo {
+  height: 13mm;
+}
+.wcscw-print-page--a6 .wcscw-card-brand small {
+  margin-top: 1mm;
+  font-size: 3.2mm;
+}
+.wcscw-print-page--a6 .wcscw-card-title {
+  top: 32mm;
+  left: 17mm;
+  width: 71mm;
+  height: 11mm;
+  font-size: 7.2mm;
+}
+.wcscw-print-page--a6 .wcscw-card-personal-message {
+  top: 28mm;
+  left: 17mm;
+  width: 71mm;
+  height: 3.2mm;
+  font-size: 2.4mm;
+}
+.wcscw-print-page--a6 .wcscw-card-amount {
+  top: 46mm;
+  left: 9mm;
+  width: 87mm;
+  height: 27mm;
+  padding-left: 18mm;
+}
+.wcscw-print-page--a6 .wcscw-card-amount strong {
+  font-size: 9.4mm;
+}
+.wcscw-print-page--a6 .wcscw-card-amount small {
+  margin-top: 2mm;
+  font-size: 4.2mm;
+}
+.wcscw-print-page--a6 .wcscw-card-coupon {
+  top: 76mm;
+  left: 9mm;
+  width: 87mm;
+  height: 14mm;
+}
+.wcscw-print-page--a6 .wcscw-card-coupon b {
+  font-size: 6.4mm;
+}
+.wcscw-print-page--a6 .wcscw-card-facts {
+  top: 95mm;
+  left: 7mm;
+  width: 91mm;
+  height: 13mm;
+  padding-inline: 1mm;
+}
+.wcscw-print-page--a6 .wcscw-card-fact {
+  padding-top: 1mm;
+}
+.wcscw-print-page--a6 .wcscw-card-fact dt {
+  font-size: 2.7mm;
+  transform: translateX(-4mm);
+}
+.wcscw-print-page--a6 .wcscw-card-fact--order dt,
+.wcscw-print-page--a6 .wcscw-card-fact--phone dt {
+  transform: translateX(0);
+}
+.wcscw-print-page--a6 .wcscw-card-fact dd {
+  margin-top: 0.7mm;
+  font-size: 3.4mm;
+}
+.wcscw-print-page--a6 .wcscw-card-guide {
+  top: 111mm;
+  left: 4mm;
+  width: 97mm;
+  height: 5mm;
+  font-size: 2.85mm;
+}
+.wcscw-print-page--a6 .wcscw-card-qr {
+  top: 121mm;
+  left: 44mm;
+  width: 17mm;
+  height: 17mm;
+}
+.wcscw-print-page--a6 .wcscw-card-site {
+  top: 138.5mm;
+  left: 30mm;
+  width: 45mm;
+  font-size: 3.1mm;
+}
+.wcscw-print-page--a6 .wcscw-card-terms {
+  top: 143mm;
+  left: 5mm;
+  width: 95mm;
+  height: 3.5mm;
+  font-size: 1.9mm;
+}
+
+/* 85 × 55 mm landscape composition. */
+.wcscw-print-page--business .wcscw-card-brand {
+  top: 3.7mm;
+  left: 4.8mm;
+  width: 18mm;
+  height: 10mm;
+}
+.wcscw-print-page--business .wcscw-card-brand__logo {
+  height: 7mm;
+}
+.wcscw-print-page--business .wcscw-card-brand small {
+  margin-top: 0.5mm;
+  font-size: 1.75mm;
+}
+.wcscw-print-page--business .wcscw-card-title {
+  top: 13.1mm;
+  left: 24mm;
+  width: 42mm;
+  height: 6mm;
+  font-size: 5.1mm;
+}
+.wcscw-print-page--business .wcscw-card-personal-message {
+  top: 10.4mm;
+  left: 25mm;
+  width: 41mm;
+  height: 2.3mm;
+  font-size: 1.5mm;
+}
+.wcscw-print-page--business .wcscw-card-amount {
+  top: 20.2mm;
+  left: 14mm;
+  width: 55mm;
+  height: 9.6mm;
+}
+.wcscw-print-page--business .wcscw-card-amount strong {
+  font-size: 7.1mm;
+}
+.wcscw-print-page--business .wcscw-card-amount small {
+  display: none;
+}
+.wcscw-print-page--business .wcscw-card-coupon {
+  top: 30.7mm;
+  left: 6mm;
+  width: 59mm;
+  height: 7.8mm;
+}
+.wcscw-print-page--business .wcscw-card-coupon b {
+  font-size: 4.4mm;
+}
+.wcscw-print-page--business .wcscw-card-facts {
+  top: 40.5mm;
+  left: 6mm;
+  width: 59mm;
+  height: 6mm;
+}
+.wcscw-print-page--business .wcscw-card-fact {
+  padding-top: 0;
+}
+.wcscw-print-page--business .wcscw-card-fact dt {
+  font-size: 1.65mm;
+}
+.wcscw-print-page--business .wcscw-card-fact--order dt {
+  font-size: 1.45mm;
+}
+.wcscw-print-page--business .wcscw-card-fact dd {
+  margin-top: 0.2mm;
+  font-size: 2.25mm;
+}
+.wcscw-print-page--business .wcscw-card-fact--order dt,
+.wcscw-print-page--business .wcscw-card-fact--order dd,
+.wcscw-print-page--business .wcscw-card-fact--phone dt,
+.wcscw-print-page--business .wcscw-card-fact--phone dd,
+.wcscw-print-page--business .wcscw-card-fact--expiry dt,
+.wcscw-print-page--business .wcscw-card-fact--expiry dd {
+  transform: translateX(4.5mm);
+}
+.wcscw-print-page--business .wcscw-card-qr {
+  top: 29.7mm;
+  left: 69.5mm;
+  width: 11.8mm;
+  height: 11.8mm;
+}
+.wcscw-print-page--business .wcscw-card-guide {
+  top: 48.2mm;
+  left: 4mm;
+  width: 77mm;
+  height: 4.2mm;
+  font-size: 2.05mm;
+  line-height: 1.35;
+}
+.wcscw-print-page--business .wcscw-card-site,
+.wcscw-print-page--business .wcscw-card-terms {
+  display: none;
+}
+
+/* Preprinted stock: only order-specific ink remains at the same coordinates. */
+.wcscw-print-page--content .wcscw-card-artwork {
+  display: none !important;
+}
+.wcscw-print-page--content {
+  background: #fff;
+}
+.wcscw-print-page--variables .wcscw-card-artwork,
+.wcscw-print-page--variables .wcscw-print-static {
+  display: none !important;
+}
+.wcscw-print-page--variables {
+  background: transparent;
+}
+
+.wcscw-preview-print-button {
+  display: none;
+}
+.wcscw-preview__stage {
+  display: grid;
+  justify-content: center;
+  overflow: auto;
+  padding: 18px;
+  border-radius: 14px;
+  background: #eef0f4;
+}
+.wcscw-preview .wcscw-print-page {
+  position: relative;
+  top: auto;
+  left: auto;
+  flex: 0 0 auto;
+  transform: none;
+  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.14);
+}
+.wcscw-print-toolbar {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  left: 18px;
+  z-index: 50;
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  max-width: calc(100vw - 32px);
+  margin-inline: auto;
+  padding: 14px;
+  border: 1px solid #d9dce5;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 16px 48px rgba(15, 23, 42, 0.2);
+  backdrop-filter: blur(12px);
+}
+.wcscw-print-toolbar__form {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: 1.5fr 1.2fr 1.2fr 0.85fr 0.85fr auto;
+  align-items: end;
+  gap: 10px;
+}
+.wcscw-print-toolbar label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  color: #4b5563;
+  font-size: 12px;
+  font-weight: 700;
+}
+.wcscw-print-toolbar select,
+.wcscw-print-toolbar input,
+.wcscw-print-toolbar button {
+  min-height: 44px;
+  border-radius: 10px;
+  font: inherit;
+}
+.wcscw-print-toolbar select,
+.wcscw-print-toolbar input {
+  width: 100%;
+  border: 1px solid #cfd4df;
+  background: #fff;
+  color: #111827;
+}
+.wcscw-print-toolbar button {
+  padding: 8px 18px;
+  border: 0;
+  cursor: pointer;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.wcscw-print-toolbar__apply {
+  background: #f1ecff;
+  color: #5b21b6;
+}
+.wcscw-print-toolbar__print {
+  flex: 0 0 auto;
+  min-width: 150px;
+  background: var(--wcscw-print-primary);
+  color: var(--wcscw-print-foreground, #fff);
+}
+.wcscw-print-toolbar button:focus-visible,
+.wcscw-print-toolbar select:focus-visible,
+.wcscw-print-toolbar input:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+.wcscw-print-toolbar button:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 3px;
+}
+.wcscw-print-toolbar span {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.wcscw-print-toolbar button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+.wcscw-print-debug {
+  position: fixed;
+  z-index: 60;
+  top: 12px;
+  left: 12px;
+  padding: 8px 12px;
+  border: 1px solid #9ca3af;
+  border-radius: 8px;
+  background: #fff;
+  color: #111827;
+  font: 12px/1.7 "WCSCW Vazirmatn", sans-serif;
+}
+.wcscw-print-debug.has-overflow {
+  border-color: #dc2626;
+  color: #991b1b;
+}
+@media (max-width: 900px) {
+  .wcscw-print-toolbar {
+    position: static;
+    display: grid;
+    margin: 12px;
+  }
+  .wcscw-print-toolbar__form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wcscw-print-toolbar__print {
+    width: 100%;
+  }
+}
+@media (max-width: 600px) {
+  .wcscw-print-toolbar {
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    max-width: none;
+  }
+}
+@media print {
+  .wcscw-print-toolbar {
+    display: none !important;
+  }
+  html,
+  .wcscw-print-document {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+  .wcscw-print-debug {
+    display: none !important;
+  }
+  .wcscw-print-sheet {
+    margin: 0;
+    box-shadow: none;
+    break-after: avoid;
+    break-inside: avoid;
+    page-break-after: avoid;
+    page-break-inside: avoid;
+  }
+  .wcscw-print-page {
+    box-shadow: none;
+  }
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

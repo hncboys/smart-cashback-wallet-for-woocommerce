@@ -1,0 +1,658 @@
+.wcscw-ui {
+  --wcscw-primary: #6d28d9;
+  --wcscw-primary-soft: #f5f3ff;
+  --wcscw-success: #079455;
+  --wcscw-warning: #b54708;
+  --wcscw-danger: #b42318;
+  --wcscw-info: #175cd3;
+  --wcscw-background: #f8fafc;
+  --wcscw-surface: #fff;
+  --wcscw-text: #1f2937;
+  --wcscw-muted: #6b7280;
+  --wcscw-border: #e5e7eb;
+  --wcscw-radius: 14px;
+  --wcscw-shadow: 0 8px 24px rgba(16, 24, 40, 0.08);
+  --wcscw-space: 12px;
+  box-sizing: border-box;
+  color: var(--wcscw-text);
+  font-family: inherit;
+  direction: rtl;
+  text-align: right;
+}
+.wcscw-order-result {
+  width: 100%;
+  margin: 20px 0;
+  padding: 22px;
+  border: 1px solid var(--wcscw-border);
+  border-radius: var(--wcscw-radius);
+  background: var(--wcscw-surface);
+  box-shadow: var(--wcscw-shadow);
+}
+.wcscw-order-result > header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.wcscw-order-result > header > span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--wcscw-primary-soft);
+  color: var(--wcscw-primary);
+  font-size: 22px;
+}
+.wcscw-order-result h2,
+.wcscw-order-result header small {
+  display: block;
+  margin: 0;
+}
+.wcscw-order-result header small,
+.wcscw-order-result__privacy {
+  color: var(--wcscw-muted);
+}
+.wcscw-order-result__qr {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin: 14px 0;
+}
+.wcscw-order-result__qr canvas {
+  max-width: 160px;
+  height: auto;
+}
+.wcscw-order-result__qr small {
+  color: var(--wcscw-muted);
+}
+.wcscw-order-result__amount {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--wcscw-primary-soft);
+}
+.wcscw-order-result__amount strong {
+  color: var(--wcscw-primary);
+  font-size: 1.35em;
+}
+.wcscw-order-result__coupon {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+  padding: 14px;
+  border: 1px dashed var(--wcscw-primary);
+  border-radius: 12px;
+}
+.wcscw-order-result__coupon code {
+  padding: 6px 10px;
+  font-size: 1.15em;
+  direction: ltr;
+}
+.wcscw-order-result__coupon button {
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--wcscw-primary);
+  color: #fff;
+  cursor: pointer;
+}
+.wcscw-order-result__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.wcscw-order-result.is-pending {
+  border-color: #fedf89;
+  background: #fffaeb;
+}
+.wcscw-order-result.is-error {
+  border-color: #fecdca;
+  background: #fef3f2;
+  color: var(--wcscw-danger);
+}
+.wcscw-ui * {
+  box-sizing: border-box;
+}
+.wcscw-product-message {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 16px 0;
+  padding: 13px 15px;
+  border: 1px solid #ddd6fe;
+  border-radius: 12px;
+  background: var(--wcscw-primary-soft);
+  line-height: 1.8;
+}
+.wcscw-product-message p {
+  margin: 0 !important;
+  color: var(--wcscw-text);
+}
+.wcscw-ui__icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--wcscw-primary);
+  color: #fff;
+  font-weight: 800;
+}
+.wcscw-cart-estimate th,
+.wcscw-cart-estimate td {
+  vertical-align: top;
+}
+.wcscw-cart-estimate td strong,
+.wcscw-cart-estimate td small {
+  display: block;
+}
+.wcscw-cart-estimate td strong {
+  color: var(--wcscw-primary);
+}
+.wcscw-ui [data-wcscw-cart-amount] .woocommerce-Price-amount > bdi,
+.wcscw-ui [data-wcscw-cart-amount] .woocommerce-Price-amount:has(> .woocommerce-Price-currencySymbol) {
+  display: inline-flex;
+  flex-direction: row;
+  direction: ltr;
+  unicode-bidi: isolate;
+  align-items: baseline;
+  white-space: nowrap;
+}
+.wcscw-ui [data-wcscw-cart-amount] .woocommerce-Price-currencySymbol {
+  order: 0;
+  direction: rtl;
+}
+.wcscw-cart-estimate td small {
+  margin-top: 4px;
+  color: var(--wcscw-muted);
+  font-size: 0.78em;
+  line-height: 1.6;
+}
+
+.wcscw-checkout-estimate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  align-items: center;
+  margin: 16px 0;
+  padding: 16px 18px;
+  border: 1px solid color-mix(in srgb, var(--wcscw-primary) 24%, #dfe3eb);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--wcscw-primary) 5%, #fff);
+}
+
+.wcscw-checkout-estimate > span {
+  font-weight: 700;
+}
+
+.wcscw-checkout-estimate > strong {
+  color: var(--wcscw-primary);
+  font-size: 1.08em;
+}
+
+.wcscw-checkout-estimate > small {
+  grid-column: 1 / -1;
+  color: var(--wcscw-muted);
+  line-height: 1.7;
+}
+.wcscw-thankyou {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin: 20px 0;
+  padding: 17px;
+  border: 1px solid #abefc6;
+  border-radius: 13px;
+  background: #ecfdf3;
+}
+.wcscw-thankyou > span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #079455;
+  color: #fff;
+}
+.wcscw-thankyou b,
+.wcscw-thankyou p {
+  display: block;
+  margin: 0;
+}
+.wcscw-thankyou p {
+  margin-top: 5px !important;
+  color: #475467;
+  line-height: 1.8;
+}
+.wcscw-wallet-page,
+.wcscw-transactions-page {
+  width: 100%;
+  padding: 22px;
+  border: 1px solid var(--wcscw-border);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+}
+.wcscw-wallet-page > header,
+.wcscw-transactions-page > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.wcscw-wallet-page header span,
+.wcscw-transactions-page header p {
+  color: var(--wcscw-muted);
+  font-size: 0.84em;
+}
+.wcscw-wallet-page header h2,
+.wcscw-transactions-page header h2 {
+  margin: 5px 0 0;
+}
+.wcscw-wallet-page__status {
+  padding: 5px 10px;
+  border-radius: 99px;
+  background: #ecfdf3;
+  color: #067647 !important;
+  font-weight: 700;
+}
+.wcscw-wallet-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.wcscw-wallet-summary article {
+  padding: 18px;
+  border: 1px solid var(--wcscw-border);
+  border-radius: 13px;
+  background: #fafafa;
+}
+.wcscw-wallet-summary article span,
+.wcscw-wallet-summary article strong,
+.wcscw-wallet-summary article small {
+  display: block;
+}
+.wcscw-wallet-summary article strong {
+  margin: 10px 0;
+  color: var(--wcscw-primary);
+  font-size: 1.4em;
+}
+.wcscw-wallet-summary article small {
+  color: var(--wcscw-muted);
+  line-height: 1.7;
+}
+.wcscw-ui__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: var(--wcscw-primary);
+  color: #fff !important;
+  text-decoration: none !important;
+  font-weight: 700;
+}
+.wcscw-ui__button:hover,
+.wcscw-ui__button:focus {
+  background: #5b21b6;
+  color: #fff !important;
+}
+.wcscw-ui__table-wrap {
+  width: 100%;
+  overflow: auto;
+}
+.wcscw-transactions-page table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.wcscw-transactions-page th,
+.wcscw-transactions-page td {
+  padding: 13px 10px;
+  text-align: right;
+  border-bottom: 1px solid var(--wcscw-border);
+}
+.wcscw-transactions-page th {
+  color: var(--wcscw-muted);
+  font-size: 0.82em;
+}
+.wcscw-transactions-page .is-credit {
+  color: #067647;
+  font-weight: 700;
+}
+.wcscw-transactions-page .is-debit {
+  color: #b42318;
+  font-weight: 700;
+}
+.wcscw-ui__empty {
+  padding: 28px;
+  text-align: center;
+}
+.wcscw-ui__empty b,
+.wcscw-ui__empty span {
+  display: block;
+}
+.wcscw-ui__empty span {
+  margin-top: 6px;
+  color: var(--wcscw-muted);
+  font-size: 0.85em;
+}
+.wcscw-payment-balance {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--wcscw-primary-soft);
+}
+.wcscw-payment-balance strong {
+  color: var(--wcscw-primary);
+}
+.wcscw-coupon-card {
+  margin: 18px 0;
+  padding: 20px;
+  border: 1px dashed var(--wcscw-primary);
+  border-radius: 14px;
+  background: var(--wcscw-primary-soft);
+  text-align: center;
+}
+.wcscw-coupon-card span,
+.wcscw-coupon-card strong,
+.wcscw-coupon-card small {
+  display: block;
+}
+.wcscw-coupon-card strong {
+  margin: 12px 0;
+  color: var(--wcscw-primary);
+  font-family: monospace;
+  font-size: 1.5em;
+  direction: ltr;
+}
+.wcscw-coupon-card small {
+  color: var(--wcscw-muted);
+}
+.wcscw-wallet-use {
+  margin: 18px 0;
+  padding: 18px;
+  border: 1px solid #ddd6fe;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #faf7ff, #fff);
+}
+.wcscw-wallet-use.is-active {
+  border-color: var(--wcscw-primary);
+  box-shadow: 0 8px 24px rgba(109, 40, 217, 0.1);
+}
+.wcscw-wallet-use.is-loading {
+  opacity: 0.68;
+  pointer-events: none;
+}
+.wcscw-wallet-use[data-wcscw-can-use="no"] .wcscw-wallet-use__controls {
+  opacity: 0.62;
+}
+.wcscw-wallet-use__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.wcscw-wallet-use__toggle input {
+  width: 42px;
+  height: 24px;
+  margin: 0;
+  border: 1px solid #d0d5dd;
+  border-radius: 999px;
+  background: #eaecf0;
+  appearance: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+.wcscw-wallet-use__toggle input::before {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: 2px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.2);
+  transition: transform 0.2s ease;
+}
+.wcscw-wallet-use__toggle input:checked {
+  border-color: var(--wcscw-primary);
+  background: var(--wcscw-primary);
+}
+.wcscw-wallet-use__toggle input:checked::before {
+  transform: translateX(-18px);
+}
+.wcscw-wallet-use header,
+.wcscw-wallet-use__facts,
+.wcscw-wallet-use__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.wcscw-wallet-use header small {
+  display: block;
+  margin-top: 4px;
+  color: var(--wcscw-muted);
+}
+.wcscw-wallet-use__facts {
+  margin: 14px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--wcscw-primary-soft);
+}
+.wcscw-wallet-use__facts strong {
+  color: var(--wcscw-primary);
+}
+.wcscw-wallet-use__payable {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 16px 18px;
+  border: 1px solid color-mix(in srgb, var(--wcscw-primary) 34%, transparent);
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--wcscw-primary-soft), #fff);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--wcscw-primary) 13%, transparent);
+}
+.wcscw-wallet-use__payable span {
+  color: var(--wcscw-text);
+  font-size: 1rem;
+  font-weight: 800;
+}
+.wcscw-wallet-use__payable strong {
+  color: var(--wcscw-primary);
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  font-weight: 900;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.wcscw-wallet-use__controls {
+  display: grid;
+  grid-template-columns: minmax(260px, 360px) minmax(220px, 1fr);
+  align-items: end;
+  justify-content: stretch;
+  gap: 10px 16px;
+}
+.wcscw-wallet-use__controls label {
+  display: grid;
+  gap: 7px;
+  color: var(--wcscw-text);
+  font-weight: 700;
+}
+.wcscw-wallet-use__controls input {
+  width: 170px;
+  min-height: 40px;
+}
+.wcscw-wallet-use__hint {
+  grid-column: 1 / -1;
+  color: var(--wcscw-muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+.wcscw-wallet-use__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.wcscw-wallet-use__actions .button {
+  min-height: 42px;
+  margin: 0;
+  border-radius: 10px;
+  font-weight: 700;
+}
+.wcscw-wallet-stepper {
+  display: inline-grid;
+  grid-template-columns: 44px minmax(130px, 1fr) 44px;
+  align-items: stretch;
+  overflow: hidden;
+  min-height: 44px;
+  border: 1px solid #d0d5dd;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+}
+.wcscw-wallet-stepper input {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  margin: 0 !important;
+  border: 0 !important;
+  border-inline: 1px solid var(--wcscw-border) !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  color: var(--wcscw-text) !important;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: none !important;
+}
+.wcscw-wallet-stepper button {
+  display: grid !important;
+  place-items: center;
+  min-width: 44px;
+  min-height: 42px;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0;
+  border-radius: 0 !important;
+  background: var(--wcscw-primary-soft) !important;
+  color: var(--wcscw-primary) !important;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 1 !important;
+  visibility: visible !important;
+  appearance: none;
+  cursor: pointer;
+}
+.wcscw-wallet-stepper button:hover,
+.wcscw-wallet-stepper button:focus-visible {
+  background: #e9ddff !important;
+  outline: 2px solid color-mix(in srgb, var(--wcscw-primary) 35%, transparent);
+  outline-offset: -2px;
+}
+.wcscw-wallet-stepper button:disabled,
+.wcscw-wallet-stepper input:disabled {
+  cursor: not-allowed;
+  opacity: 0.5 !important;
+}
+.wcscw-ui .wcscw-wallet-remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  margin: 0;
+  padding: 7px 11px;
+  border: 1px solid #fda29b;
+  border-radius: 10px;
+  background: #fff;
+  color: #b42318;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  transition: 0.18s ease;
+}
+.wcscw-wallet-remove__icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: #fee4e2;
+  color: #b42318;
+  font-size: 17px;
+  line-height: 1;
+}
+.wcscw-ui .wcscw-wallet-remove:hover,
+.wcscw-ui .wcscw-wallet-remove:focus-visible {
+  border-color: #ef4444;
+  background: #fef2f2;
+  color: #912018;
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(240, 68, 56, 0.12);
+}
+.wcscw-wallet-use:not(.is-active) .wcscw-wallet-remove {
+  display: none;
+}
+.wcscw-wallet-use__message {
+  margin: 10px 0 0 !important;
+  color: #067647;
+}
+@media (max-width: 640px) {
+  .wcscw-wallet-summary {
+    grid-template-columns: 1fr;
+  }
+  .wcscw-wallet-page,
+  .wcscw-transactions-page {
+    padding: 15px;
+  }
+  .wcscw-product-message {
+    align-items: flex-start;
+  }
+  .wcscw-wallet-use header,
+  .wcscw-wallet-use__facts {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .wcscw-wallet-use__payable {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .wcscw-wallet-use__controls > * {
+    width: 100%;
+  }
+  .wcscw-wallet-use__controls {
+    grid-template-columns: 1fr;
+  }
+  .wcscw-wallet-use__hint {
+    grid-column: auto;
+  }
+  .wcscw-wallet-use__actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .wcscw-wallet-use__actions .button,
+  .wcscw-ui .wcscw-wallet-remove {
+    justify-content: center;
+    width: 100%;
+  }
+  .wcscw-wallet-use__controls input {
+    width: 100%;
+  }
+}

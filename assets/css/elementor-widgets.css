@@ -1,0 +1,30 @@
+/* Loaded only when an integrated Elementor widget declares this dependency. */
+.wcscwe-card {
+  --wcscwe-accent: #6d28d9;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #fff;
+  color: #1f2937;
+  direction: rtl;
+}
+.wcscwe-card * { box-sizing: border-box; }
+.wcscwe-card h3 { margin: 0 0 14px; color: inherit; }
+.wcscwe-value { display: block; margin: 8px 0 16px; color: var(--wcscwe-accent); font-size: clamp(1.3rem, 4vw, 2rem); }
+.wcscwe-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.wcscwe-grid span { padding: 10px; border-radius: 10px; background: #f8f7ff; }
+.wcscwe-grid b { display: block; margin-top: 5px; }
+.wcscwe-button { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 10px 15px; border-radius: 10px; background: var(--wcscwe-accent); color: #fff !important; text-decoration: none; }
+.wcscwe-button span { padding: 2px 7px; border-radius: 99px; background: rgba(255,255,255,.18); }
+.wcscwe-badge { display: inline-flex; padding: 4px 9px; border-radius: 99px; background: #ecfdf3; color: #067647; }
+.wcscwe-transactions article { display: grid; grid-template-columns: 1fr 2fr 1fr auto; gap: 10px; padding: 11px 0; border-bottom: 1px solid #e5e7eb; }
+.wcscwe-transactions .is-credit { color: #067647; }
+.wcscwe-transactions .is-debit { color: #b42318; }
+.wcscwe-transactions.is-cards { display: grid; gap: 10px; }
+.wcscwe-transactions.is-cards article { grid-template-columns: 1fr 1fr; padding: 12px; border: 1px solid #e5e7eb; border-radius: 10px; }
+@media (max-width: 640px) {
+  .wcscwe-grid { grid-template-columns: 1fr; }
+  .wcscwe-transactions article { grid-template-columns: 1fr 1fr; }
+}
